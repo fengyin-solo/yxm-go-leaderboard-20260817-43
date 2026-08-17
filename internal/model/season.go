@@ -46,7 +46,7 @@ func (s *Season) DeriveStatus(now time.Time) {
 	switch {
 	case now.Before(s.StartAt):
 		s.Status = SeasonUpcoming
-	case now.After(s.EndAt):
+	case now.After(s.EndAt) || now.Equal(s.EndAt):
 		s.Status = SeasonFinished
 	default:
 		s.Status = SeasonActive

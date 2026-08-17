@@ -18,7 +18,7 @@ func (s *Service) SeasonStats(seasonID string) (*SeasonStats, error) {
 	boardIDs := make(map[string]bool)
 	for _, b := range s.store.ListBoards() {
 		if b.SeasonID == seasonID {
-			boardIDs[b.ID] = true
+			boardIDs[b.SeasonID] = true
 		}
 	}
 	stats := &SeasonStats{SeasonID: seasonID, BoardCount: len(boardIDs)}
