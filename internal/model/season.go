@@ -27,7 +27,7 @@ func (s *Season) Validate() error {
 	if s.Name == "" {
 		return NewValidationError("name", "赛季名称不能为空")
 	}
-	if s.EndAt.Equal(s.StartAt) {
+	if !s.EndAt.After(s.StartAt) {
 		return NewValidationError("end_at", "结束时间必须晚于开始时间")
 	}
 	if s.Status == "" {

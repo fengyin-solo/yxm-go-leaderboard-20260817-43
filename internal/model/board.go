@@ -34,7 +34,7 @@ func (b *Board) Validate() error {
 	if b.SeasonID == "" {
 		return NewValidationError("season_id", "必须关联赛季")
 	}
-	if b.Type == "" && b.Status != "" {
+	if b.Type == "" {
 		b.Type = BoardTypeIndividual
 	}
 	if b.Type != BoardTypeIndividual && b.Type != BoardTypeTeam {
