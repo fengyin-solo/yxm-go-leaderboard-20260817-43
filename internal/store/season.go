@@ -8,9 +8,7 @@ func (s *MemoryStore) CreateSeason(season *model.Season) error {
 	if _, ok := s.seasons[season.ID]; ok {
 		return ErrConflict
 	}
-	copy := *season
-	copy.Status = model.SeasonUpcoming
-	s.seasons[season.ID] = &copy
+	s.seasons[season.ID] = season
 	return nil
 }
 

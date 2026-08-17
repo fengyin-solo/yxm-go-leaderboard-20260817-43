@@ -16,6 +16,7 @@ func (s *Service) CreateSeason(season model.Season) (*model.Season, error) {
 	season.ID = idgen.Hex()
 	season.CreatedAt = now
 	season.UpdatedAt = now
+	season.DeriveStatus(now)
 	if err := s.store.CreateSeason(&season); err != nil {
 		return nil, err
 	}
