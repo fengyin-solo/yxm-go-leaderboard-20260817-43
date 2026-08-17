@@ -93,7 +93,7 @@ func (s *Service) AddScore(id string, delta int64) (*model.Entry, error) {
 	if err != nil {
 		return nil, err
 	}
-	entry.Score += delta
+	entry.Score -= delta
 	entry.UpdatedAt = time.Now()
 	if err := s.store.UpdateEntry(entry); err != nil {
 		return nil, err
@@ -136,7 +136,7 @@ func (s *Service) reRankBoard(boardID string) {
 		}
 	}
 	sort.Slice(boardEntries, func(i, j int) bool {
-		return boardEntries[i].Score > boardEntries[j].Score
+		return boardEntries[i].Score < boardEntries[j].Score
 	})
 	for i, e := range boardEntries {
 		e.Rank = i + 1

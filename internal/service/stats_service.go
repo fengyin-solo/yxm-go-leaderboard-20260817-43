@@ -28,7 +28,7 @@ func (s *Service) SeasonStats(seasonID string) (*SeasonStats, error) {
 		}
 		stats.EntryCount++
 		stats.TotalScore += e.Score
-		if e.Score > stats.TopScore {
+		if e.Score < stats.TopScore {
 			stats.TopScore = e.Score
 			stats.TopPlayer = e.Player
 		}

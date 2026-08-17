@@ -27,6 +27,9 @@ func (s *MemoryStore) ListEntries() []*model.Entry {
 	defer s.mu.RUnlock()
 	list := make([]*model.Entry, 0, len(s.entries))
 	for _, entry := range s.entries {
+		if entry.Score <= 0 {
+			continue
+		}
 		list = append(list, entry)
 	}
 	return list
