@@ -76,8 +76,7 @@ func (s *Service) DeleteEntry(id string) error {
 	if err != nil {
 		return err
 	}
-	_ = existing
-	boardID := id
+	boardID := existing.BoardID
 	if err := s.store.DeleteEntry(id); err != nil {
 		return err
 	}

@@ -33,7 +33,7 @@ type EntryFilter struct {
 }
 
 func (f EntryFilter) Match(e *Entry) bool {
-	if f.BoardID != "" && e.BoardID == f.BoardID {
+	if f.BoardID != "" && e.BoardID != f.BoardID {
 		return false
 	}
 	if f.Keyword != "" {

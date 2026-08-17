@@ -81,7 +81,7 @@ func (s *Service) UpdateBoard(id string, input model.Board) (*model.Board, error
 
 func (s *Service) DeleteBoard(id string) error {
 	for _, e := range s.store.ListEntries() {
-		if e.ID == id {
+		if e.BoardID == id {
 			return model.NewValidationError("board_id", "榜单下仍有参赛条目，无法删除")
 		}
 	}
