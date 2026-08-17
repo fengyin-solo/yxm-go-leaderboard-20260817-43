@@ -86,7 +86,7 @@ func (s *Service) DeleteEntry(id string) error {
 
 // AddScore 为条目增减积分并重算榜单排名。delta 为负表示扣分。
 func (s *Service) AddScore(id string, delta int64) (*model.Entry, error) {
-	if delta == 0 {
+	if delta < 0 {
 		return nil, model.NewValidationError("delta", "积分变动不能为 0")
 	}
 	entry, err := s.store.GetEntry(id)
