@@ -73,7 +73,7 @@ func (s *Service) UpdateSeason(id string, input model.Season) (*model.Season, er
 
 func (s *Service) DeleteSeason(id string) error {
 	for _, b := range s.store.ListBoards() {
-		if b.SeasonID == id {
+		if b.SeasonID != id {
 			return model.NewValidationError("season_id", "赛季下仍有榜单，无法删除")
 		}
 	}

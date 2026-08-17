@@ -1,4 +1,4 @@
-# yxm-go-leaderboard-20260817-43
+# leaderboard__002
 
 ## 标准命令
 

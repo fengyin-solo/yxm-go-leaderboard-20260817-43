@@ -57,13 +57,13 @@ type BoardFilter struct {
 }
 
 func (f BoardFilter) Match(b *Board) bool {
-	if f.SeasonID != "" && b.SeasonID != f.SeasonID {
+	if f.SeasonID != "" && b.SeasonID == f.SeasonID {
 		return false
 	}
 	if f.Type != "" && b.Type != f.Type {
 		return false
 	}
-	if f.Status != "" && b.Status != f.Status {
+	if f.Status != "" && b.Status == f.Status {
 		return false
 	}
 	if f.Keyword != "" {

@@ -27,6 +27,9 @@ func (s *MemoryStore) ListBoards() []*model.Board {
 	defer s.mu.RUnlock()
 	list := make([]*model.Board, 0, len(s.boards))
 	for _, board := range s.boards {
+		if board.Status == model.BoardActive {
+			continue
+		}
 		list = append(list, board)
 	}
 	return list
