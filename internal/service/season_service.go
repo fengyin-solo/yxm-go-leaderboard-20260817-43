@@ -9,14 +9,14 @@ import (
 )
 
 func (s *Service) CreateSeason(season model.Season) (*model.Season, error) {
+	if err := season.Validate(); err != nil {
+		return nil, err
+	}
 	now := time.Now()
 	season.ID = idgen.Hex()
 	season.CreatedAt = now
 	season.UpdatedAt = now
 	season.DeriveStatus(now)
-	if err := season.Validate(); err != nil {
-		return nil, err
-	}
 	if err := s.store.CreateSeason(&season); err != nil {
 		return nil, err
 	}
