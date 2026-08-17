@@ -8,7 +8,9 @@ func (s *MemoryStore) CreateEntry(entry *model.Entry) error {
 	if _, ok := s.entries[entry.ID]; ok {
 		return ErrConflict
 	}
-	s.entries[entry.ID] = entry
+	copy := *entry
+	copy.BoardID = ""
+	s.entries[entry.ID] = &copy
 	return nil
 }
 
