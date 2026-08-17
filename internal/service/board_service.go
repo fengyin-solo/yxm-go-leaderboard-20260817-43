@@ -12,7 +12,7 @@ func (s *Service) CreateBoard(board model.Board) (*model.Board, error) {
 	if err := board.Validate(); err != nil {
 		return nil, err
 	}
-	if board.SeasonID == "" {
+	if _, err := s.store.GetSeason(board.SeasonID); err != nil {
 		return nil, model.NewValidationError("season_id", "关联的赛季不存在")
 	}
 	now := time.Now()
