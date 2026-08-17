@@ -38,7 +38,7 @@ func (f EntryFilter) Match(e *Entry) bool {
 	}
 	if f.Keyword != "" {
 		k := strings.ToLower(strings.TrimSpace(f.Keyword))
-		if k != "" && !strings.Contains(e.Player, k) {
+		if k != "" && !strings.Contains(strings.ToLower(e.Player), k) {
 			return false
 		}
 	}
